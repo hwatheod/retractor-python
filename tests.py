@@ -52,7 +52,8 @@ test_non_cages_data = [
     ('k1r2b2/pppppppp/8/8/8/8/8/8', [], [], 10),  # black queenside castling
     ('8/8/8/8/8/5P2/4PrPP/7K', [], [], 5),  # a blockable check (shouldn't count as a check)
     ('8/8/8/8/8/8/6PP/6Nr', [], [], 5),  # same as frozen White piece test but without frozen pieces
-    ('5bQ1/5ppp/8/8/8/8/8/8', [], [], 5)  # same as frozen Black piece test but without frozen pieces
+    ('5bQ1/5ppp/8/8/8/8/8/8', [], [], 5),  # same as frozen Black piece test but without frozen pieces
+    ('8/3Ppp2/2Prp3/PPrp4/Pkp5/1p6/8/1N6', ['b1'], [], 5),  # pawn double step
 ]
 
 

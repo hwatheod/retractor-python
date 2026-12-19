@@ -189,16 +189,21 @@ def get_retractions_from_square(board, square):
         return get_line_retractions(square, bishop_vectors, board) + get_unpromotions(square, board)
     elif color_unit[1] == KNIGHT:
         return get_vector_retractions(square, knight_vectors, board) + get_unpromotions(square, board)
-    elif color_unit[1] == PAWN and color_unit[0] == WHITE:
-        if square[1] >= 2:
-            return get_vector_retractions(square, white_pawn_vectors, board)
+    elif color_unit[1] == PAWN and color_unit[0] in (WHITE, BLACK):
+        file, rank = square
+        if color_unit[0] == WHITE:
+            if rank < 2:
+                return []
+            vectors = white_pawn_vectors
+            if rank == 3 and unoccupied((file, 2), board):
+                vectors = vectors + [(0, -2)]
         else:
-            return []
-    elif color_unit[1] == PAWN and color_unit[0] == BLACK:
-        if square[1] <= 5:
-            return get_vector_retractions(square, black_pawn_vectors, board)
-        else:
-            return []
+            if rank > 5:
+                return []
+            vectors = black_pawn_vectors
+            if rank == 4 and unoccupied((file, 5), board):
+                vectors = vectors + [(0, 2)]
+        return get_vector_retractions(square, vectors, board)
     else:
         raise ValueError(f"Invalid color_unit {color_unit} at square {square}")
 
